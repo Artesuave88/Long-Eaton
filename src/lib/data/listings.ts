@@ -165,6 +165,24 @@ export function eventMatchesDateRange(
   return event.date <= finish && (event.endDate || event.date) >= start;
 }
 
+export function getEventPriceKind(
+  event: EventItem,
+): "free" | "paid" | "unknown" {
+  const price = `${event.price ?? ""} ${event.priceSummary ?? ""}`.trim();
+  if (/^(?:free\b|£0(?:\.00)?(?:\s|$|[—–-]))/i.test(price)) return "free";
+  return /£\s*([1-9]|0\.[0-9]*[1-9])|\bpaid\b/i.test(price)
+    ? "paid"
+    : "unknown";
+}
+
+export function isFamilyEvent(event: EventItem) {
+  const audience = `${event.audience ?? ""} ${(event.tags ?? []).join(" ")} ${event.category} ${event.title}`;
+  return (
+    !/adults? only|18\+|16\+/i.test(audience) &&
+    /family|families|children|kids|all ages|junior/i.test(audience)
+  );
+}
+
 export function filterEvents(
   events: EventItem[],
   filters: {
@@ -187,19 +205,10 @@ export function filterEvents(
       category === ALL_CATEGORIES ||
       getCategoryFacets(event.category).includes(category);
 
-    const price = `${event.price ?? ""} ${event.priceSummary ?? ""}`.trim();
-    const isFree = /^(?:free\b|£0(?:\.00)?(?:\s|$|[—–-]))/i.test(price);
-    const isPaid =
-      !isFree && /£\s*([1-9]|0\.[0-9]*[1-9])|\bpaid\b/i.test(price);
+    const priceKind = getEventPriceKind(event);
     const matchesCost =
-      !filters.cost ||
-      filters.cost === "all" ||
-      (filters.cost === "free" && isFree) ||
-      (filters.cost === "paid" && isPaid);
-    const audience = `${event.audience ?? ""} ${(event.tags ?? []).join(" ")} ${event.category} ${event.title}`;
-    const family =
-      !/adults? only|18\+|16\+/i.test(audience) &&
-      /family|families|children|kids|all ages|junior/i.test(audience);
+      !filters.cost || filters.cost === "all" || filters.cost === priceKind;
+    const family = isFamilyEvent(event);
     return (
       matchesQuery &&
       matchesCategory &&

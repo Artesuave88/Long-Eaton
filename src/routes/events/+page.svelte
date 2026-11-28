@@ -70,13 +70,13 @@
 
     <div class="surface-card mb-8 overflow-hidden">
       <div
-        class="flex flex-wrap gap-3 border-b border-brand-border bg-brand-surface p-5 sm:p-6"
+        class="grid grid-cols-2 gap-2 border-b border-brand-border bg-brand-surface p-4 sm:flex sm:p-6"
       >
         <button
           type="button"
           class={viewMode === "upcoming"
-            ? "button-primary"
-            : "button-secondary"}
+            ? "button-primary px-2 sm:px-5"
+            : "button-secondary px-2 sm:px-5"}
           aria-pressed={viewMode === "upcoming"}
           on:click={() => switchView("upcoming")}
         >
@@ -84,7 +84,9 @@
         </button>
         <button
           type="button"
-          class={viewMode === "regular" ? "button-primary" : "button-secondary"}
+          class={viewMode === "regular"
+            ? "button-primary px-2 sm:px-5"
+            : "button-secondary px-2 sm:px-5"}
           aria-pressed={viewMode === "regular"}
           on:click={() => switchView("regular")}
         >
@@ -140,8 +142,8 @@
           </div>
         </div>
 
-        <div class="mt-5 grid gap-4 sm:grid-cols-3">
-          <div>
+        <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div class="min-w-0">
             <label
               for="event-from"
               class="text-sm font-semibold text-brand-text"
@@ -155,7 +157,7 @@
               class="field-input mt-2"
             />
           </div>
-          <div>
+          <div class="min-w-0">
             <label for="event-to" class="text-sm font-semibold text-brand-text">
               To
             </label><input
@@ -167,7 +169,7 @@
               class="field-input mt-2"
             />
           </div>
-          <div>
+          <div class="col-span-2 sm:col-span-1">
             <label
               for="event-cost"
               class="text-sm font-semibold text-brand-text"

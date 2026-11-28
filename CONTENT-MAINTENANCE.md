@@ -114,3 +114,25 @@ address need a reviewed location before a pin is added.
 Run `pnpm test:features` for filter edge cases, map coverage and submission
 validation, photo handling and email payloads with mocked delivery. Tests do not
 send enquiries. The normal `pnpm test` includes these checks.
+
+## Visual style
+
+The site keeps blue for primary actions, forest green for outdoor places and
+amber for event metadata. Colour tokens and local system font stacks live in
+`tailwind.config.ts`; shared component styles live in `src/app.css`. Keep shared
+styles in Tailwind's components layer so explicit utility classes can override
+them. Large headlines use a system serif; navigation, forms and supporting text
+use a system sans serif. No web-font download is required.
+
+Use the existing local photographs for town and place features. Preserve event
+posters and logos with `object-contain`, rather than cropping out their text.
+`PageHero` provides a consistent photographic page introduction; `Icon` supplies
+the shared decorative line icons. Do not replace organiser artwork with generic
+photography. New photos still need the source and credit checks above.
+
+Event cards share price/family classification with their filters. Their date
+blocks show the next confirmed performance, skip finished sessions and label
+recurring schedules separately. Keep the complete date, price and venue text
+visible as well as the short date block. Business cards use compact rows on
+phones and image-led cards on larger screens. Keep keyboard focus visible and
+honour reduced-motion preferences when adding interactions.

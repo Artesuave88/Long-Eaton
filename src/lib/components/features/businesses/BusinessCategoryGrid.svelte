@@ -1,14 +1,26 @@
 <script lang="ts">
+  import Icon from "../../ui/Icon.svelte";
   import {
     businessBrowseGroups,
     getBusinessBrowseGroup,
     businesses,
   } from "$data/businesses";
 
+  const icons = {
+    "food-drink": "coffee",
+    shopping: "shop",
+    fitness: "heart",
+    services: "spark",
+    entertainment: "ticket",
+    crafts: "spark",
+    family: "family",
+  } as const;
   const counts = new Map(
     businessBrowseGroups.map((group) => [
       group.slug,
-      businesses.filter((business) => getBusinessBrowseGroup(business) === group.slug).length,
+      businesses.filter(
+        (business) => getBusinessBrowseGroup(business) === group.slug,
+      ).length,
     ]),
   );
 </script>
@@ -27,11 +39,18 @@
     >
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h3 class="text-xl text-brand-text transition duration-200 group-hover:text-brand-accent">
+          <span class="icon-well mb-4">
+            <Icon name={icons[group.slug as keyof typeof icons] ?? "shop"} />
+          </span>
+          <h3
+            class="text-xl text-brand-text transition duration-200 group-hover:text-brand-accent"
+          >
             {group.label}
           </h3>
           <p class="mt-2 text-sm leading-7 text-brand-muted">
-            {count > 0 ? `${count} listing${count === 1 ? "" : "s"} to browse.` : "More listings can be added here."}
+            {count > 0
+              ? `${count} listing${count === 1 ? "" : "s"} to browse.`
+              : "More listings can be added here."}
           </p>
         </div>
         <span

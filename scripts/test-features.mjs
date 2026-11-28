@@ -31,6 +31,51 @@ try {
   const { eventMatchesDateRange, filterEvents } = await server.ssrLoadModule(
     "/src/lib/data/listings.ts",
   );
+  const { getEventDateStamp } = await server.ssrLoadModule(
+    "/src/lib/utils/event-presentation.ts",
+  );
+  const calendarNow = new Date("2026-11-28T12:00:00Z");
+  assert.equal(
+    getEventDateStamp({ date: "2026-12-01", isTbc: true }, calendarNow).value,
+    "TBC",
+  );
+  assert.equal(
+    getEventDateStamp(
+      { recurrence: "weekly", dayOfWeek: "Saturday" },
+      calendarNow,
+    ).value,
+    "Sat",
+  );
+  assert.equal(
+    getEventDateStamp({ dates: ["2026-11-20", "2026-11-30"] }, calendarNow)
+      .value,
+    "30",
+    "The stamp uses the next performance, not the first date",
+  );
+  assert.equal(
+    getEventDateStamp(
+      { dates: ["2026-11-28", "2026-11-30"], endTime: "09:00" },
+      calendarNow,
+    ).value,
+    "30",
+    "A finished session does not become the next date",
+  );
+  assert.equal(
+    getEventDateStamp(
+      { recurrence: "weekly", dates: ["2026-12-01"] },
+      calendarNow,
+    ).caption,
+    "Next date",
+    "Confirmed dates take precedence over a general recurrence",
+  );
+  assert.equal(
+    getEventDateStamp(
+      { dates: ["2026-08-14", "2026-08-15"] },
+      new Date("2026-08-14T23:30:00Z"),
+    ).value,
+    "15",
+    "The date stamp follows the London calendar through BST",
+  );
   const now = new Date("2026-11-28T12:00:00Z");
   const multi = { date: "2026-12-03", endDate: "2026-12-06" };
   assert.equal(
