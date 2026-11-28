@@ -136,7 +136,18 @@ function getOfferPrice(price?: string) {
   return /^free(?:\s|$)/i.test(price.trim()) ? "0" : null;
 }
 
-export function eventJsonLd(event: EventItem, isPast = false) {
+export function eventJsonLd(event: EventItem, isPast = false): string | null {
+  if (event.dates?.length) {
+    return safeJsonLd({
+      "@context": "https://schema.org",
+      "@type": "EventSeries",
+      name: event.heading ?? event.title,
+      url: `${site.url}/events/${event.slug}`,
+      subEvent: event.dates.map((date) => JSON.parse(eventJsonLd({
+        ...event, dates: undefined, date, endDate: date,
+      }, isPast)!)),
+    });
+  }
   if (event.ongoing && event.recurrence) {
     const day = event.dayOfWeek ?? event.daysOfWeek?.[0];
     return safeJsonLd({

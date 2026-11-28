@@ -19,6 +19,7 @@ function weekendRange(today = localToday()) {
 }
 
 function occursThisWeekend(event: EventItem, start: string, end: string) {
+	if (event.dates?.length) return event.dates.some((date) => date >= start && date <= end);
 	const days = event.daysOfWeek?.length ? event.daysOfWeek : event.dayOfWeek ? [event.dayOfWeek] : [];
 
 	// A dated recurring event uses date/endDate as the bounds of the series, not

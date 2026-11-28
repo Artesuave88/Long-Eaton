@@ -57,6 +57,8 @@ export function getEventSortValue(
   event: Pick<
     EventItem,
     | "date"
+    | "dates"
+    | "endTime"
     | "dateLabel"
     | "recurrence"
     | "dayOfWeek"
@@ -65,6 +67,11 @@ export function getEventSortValue(
   >,
   today = new Date(),
 ) {
+  if (event.dates?.length) {
+    const next = [...event.dates].sort().find((date) => !hasDeadlinePassed(date, today, event.endTime));
+    return next ? new Date(next).getTime() : UNKNOWN_DATE_SORT_VALUE;
+  }
+
   if (event.date) {
     return new Date(event.date).getTime();
   }
@@ -133,10 +140,14 @@ export function filterEvents(
 export function isUpcomingEvent(
   event: Pick<
     EventItem,
-    "date" | "endDate" | "endTime" | "recurrence" | "dayOfWeek" | "daysOfWeek" | "ongoing"
+    "date" | "dates" | "endDate" | "endTime" | "recurrence" | "dayOfWeek" | "daysOfWeek" | "ongoing"
   >,
   today = new Date(),
 ) {
+  if (event.dates?.length) {
+    return event.dates.some((date) => !hasDeadlinePassed(date, today, event.endTime));
+  }
+
   // A recurrence does not make a finite holiday club permanent.
   if (event.endDate && hasDeadlinePassed(event.endDate, today, event.endTime)) return false;
 

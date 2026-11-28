@@ -53,6 +53,7 @@ export const formatEventDate = (
   event: Pick<
     EventItem,
     | "date"
+    | "dates"
     | "endDate"
     | "dateLabel"
     | "isTbc"
@@ -67,6 +68,10 @@ export const formatEventDate = (
     (event.recurrence === "weekly" && (event.dayOfWeek || event.daysOfWeek?.length))
   ) {
     return formatRecurringLabel(event);
+  }
+
+  if (event.dates?.length) {
+    return joinDays(event.dates.map(formatDisplayDate));
   }
 
   if (event.date && event.endDate) {

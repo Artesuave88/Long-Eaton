@@ -61,6 +61,10 @@ export function getEmailEventDates(event: EventItem, startDate: Date, endDate: D
   if (event.isTbc) return [];
   const start = londonDate(startDate);
   const end = londonDate(endDate);
+  if (event.dates?.length) {
+    return [...new Set(event.dates)].sort().filter((date) => date >= start && date <= end)
+      .map((date) => new Date(`${date}T12:00:00Z`));
+  }
   const days = event.daysOfWeek?.length ? event.daysOfWeek : event.dayOfWeek ? [event.dayOfWeek] : [];
   if (event.recurrence === "weekly" || (!event.recurrence && event.ongoing && days.length && !event.date)) {
     const dates: Date[] = [];

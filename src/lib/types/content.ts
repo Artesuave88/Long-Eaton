@@ -14,6 +14,7 @@ export type EventItem = {
   visitSections?: VisitSection[];
   type?: "event" | "recurringEvent" | "activity";
   date?: string;
+  dates?: string[];
   endDate?: string;
   dateLabel?: string;
   recurrence?: "weekly" | "monthly";

@@ -154,8 +154,8 @@ export const decemberEvents: EventItem[] = [
     "performer": "SkaFusion"
   },
   {
-    "id": "event-harrington-arms-breakfast-with-santa-13-december-2026",
-    "slug": "harrington-arms-breakfast-with-santa-13-december-2026",
+    "id": "event-harrington-arms-breakfast-with-santa-december-2026",
+    "slug": "harrington-arms-breakfast-with-santa-december-2026",
     "title": "Breakfast with Santa at The Harrington Arms",
     "date": "2026-12-13",
     "category": "Family / Christmas",
@@ -163,6 +163,7 @@ export const decemberEvents: EventItem[] = [
     "organiser": "The Harrington Arms / Greene King",
     "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
     "description": [
+      "Choose from 13, 19, 20 or 24 December 2026. Each date offers the same Breakfast with Santa event; select your preferred date when booking.",
       "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
       "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
     ],
@@ -188,122 +189,15 @@ export const decemberEvents: EventItem[] = [
     "time": "Breakfast sittings — confirm time when booking",
     "price": "£10.99 per child · £5 deposit per person",
     "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
-    "seoTitle": "Breakfast with Santa at Harrington Arms | 13 December 2026",
-    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 13 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
-  },
-  {
-    "id": "event-harrington-arms-breakfast-with-santa-19-december-2026",
-    "slug": "harrington-arms-breakfast-with-santa-19-december-2026",
-    "title": "Breakfast with Santa at The Harrington Arms",
-    "date": "2026-12-19",
-    "category": "Family / Christmas",
-    "location": "The Harrington Arms, 392 Tamworth Road, Long Eaton, NG10 3AU",
-    "organiser": "The Harrington Arms / Greene King",
-    "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
-    "description": [
-      "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
-      "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
+    "seoTitle": "Breakfast with Santa at Harrington Arms | December 2026",
+    "metaDescription": "Breakfast with Santa at The Harrington Arms, Long Eaton, on 13, 19, 20 and 24 December 2026. Find prices, the booking link and breakfast details.",
+    "dates": [
+      "2026-12-13",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-24"
     ],
-    "sourceUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
-    "checkedOn": "2026-11-28",
-    "sources": [
-      {
-        "label": "The Harrington Arms — official 2026 Breakfast with Santa page",
-        "href": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa"
-      },
-      {
-        "label": "Source event image",
-        "href": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c3f69cc05fe84ad89c63ebc7e6557f55?v=d187d77b&t=heroDesktop"
-      }
-    ],
-    "imageSrc": "/editorial/harrington-arms-breakfast-with-santa-2026.webp",
-    "imageAlt": "Family wearing festive elf hats in Greene King’s promotional Breakfast with Santa photograph",
-    "imageCredit": "Greene King — official Breakfast with Santa promotional photograph",
-    "imageLabel": "Breakfast with Santa at The Harrington Arms",
-    "imageFit": "cover",
-    "imageStyle": "bg-brand-section",
-    "featured": false,
-    "time": "Breakfast sittings — confirm time when booking",
-    "price": "£10.99 per child · £5 deposit per person",
-    "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
-    "seoTitle": "Breakfast with Santa at Harrington Arms | 19 December 2026",
-    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 19 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
-  },
-  {
-    "id": "event-harrington-arms-breakfast-with-santa-20-december-2026",
-    "slug": "harrington-arms-breakfast-with-santa-20-december-2026",
-    "title": "Breakfast with Santa at The Harrington Arms",
-    "date": "2026-12-20",
-    "category": "Family / Christmas",
-    "location": "The Harrington Arms, 392 Tamworth Road, Long Eaton, NG10 3AU",
-    "organiser": "The Harrington Arms / Greene King",
-    "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
-    "description": [
-      "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
-      "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
-    ],
-    "sourceUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
-    "checkedOn": "2026-11-28",
-    "sources": [
-      {
-        "label": "The Harrington Arms — official 2026 Breakfast with Santa page",
-        "href": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa"
-      },
-      {
-        "label": "Source event image",
-        "href": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c3f69cc05fe84ad89c63ebc7e6557f55?v=d187d77b&t=heroDesktop"
-      }
-    ],
-    "imageSrc": "/editorial/harrington-arms-breakfast-with-santa-2026.webp",
-    "imageAlt": "Family wearing festive elf hats in Greene King’s promotional Breakfast with Santa photograph",
-    "imageCredit": "Greene King — official Breakfast with Santa promotional photograph",
-    "imageLabel": "Breakfast with Santa at The Harrington Arms",
-    "imageFit": "cover",
-    "imageStyle": "bg-brand-section",
-    "featured": false,
-    "time": "Breakfast sittings — confirm time when booking",
-    "price": "£10.99 per child · £5 deposit per person",
-    "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
-    "seoTitle": "Breakfast with Santa at Harrington Arms | 20 December 2026",
-    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 20 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
-  },
-  {
-    "id": "event-harrington-arms-breakfast-with-santa-24-december-2026",
-    "slug": "harrington-arms-breakfast-with-santa-24-december-2026",
-    "title": "Breakfast with Santa at The Harrington Arms",
-    "date": "2026-12-24",
-    "category": "Family / Christmas",
-    "location": "The Harrington Arms, 392 Tamworth Road, Long Eaton, NG10 3AU",
-    "organiser": "The Harrington Arms / Greene King",
-    "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
-    "description": [
-      "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
-      "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
-    ],
-    "sourceUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
-    "checkedOn": "2026-11-28",
-    "sources": [
-      {
-        "label": "The Harrington Arms — official 2026 Breakfast with Santa page",
-        "href": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa"
-      },
-      {
-        "label": "Source event image",
-        "href": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c3f69cc05fe84ad89c63ebc7e6557f55?v=d187d77b&t=heroDesktop"
-      }
-    ],
-    "imageSrc": "/editorial/harrington-arms-breakfast-with-santa-2026.webp",
-    "imageAlt": "Family wearing festive elf hats in Greene King’s promotional Breakfast with Santa photograph",
-    "imageCredit": "Greene King — official Breakfast with Santa promotional photograph",
-    "imageLabel": "Breakfast with Santa at The Harrington Arms",
-    "imageFit": "cover",
-    "imageStyle": "bg-brand-section",
-    "featured": false,
-    "time": "Breakfast sittings — confirm time when booking",
-    "price": "£10.99 per child · £5 deposit per person",
-    "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
-    "seoTitle": "Breakfast with Santa at Harrington Arms | 24 December 2026",
-    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 24 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
+    "endDate": "2026-12-24"
   },
   {
     "id": "event-soul-council-new-years-eve-duchess-theatre-2026",

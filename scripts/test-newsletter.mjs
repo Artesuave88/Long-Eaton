@@ -28,6 +28,8 @@ try {
   assert.equal(getNextWeek(new Date('2026-12-27T18:00:00Z')).end, '2027-01-01');
   const base = { id: 'test', slug: 'test', title: 'Test & music', category: 'Music', excerpt: 'Local <music>', description: [], imageLabel: '', imageStyle: '' };
   const occurrences = (event) => getEmailEventDates({ ...base, ...event }, week.startDate, week.endDate).map((date) => date.toISOString().slice(0, 10));
+  assert.deepEqual(occurrences({ date: '2026-10-25', endDate: '2026-11-02', dates: ['2026-10-25', '2026-10-28', '2026-10-30', '2026-11-02'] }), ['2026-10-28', '2026-10-30'], 'Separate event dates include only actual sessions within the email period');
+  assert.deepEqual(occurrences({ date: '2026-10-25', endDate: '2026-11-02', dates: ['2026-10-25', '2026-11-02'] }), [], 'The gap between sessions does not advertise a daily event');
   assert.deepEqual(occurrences({ date: '2026-10-25' }), []);
   assert.deepEqual(occurrences({ date: '2026-11-02' }), []);
   assert.deepEqual(occurrences({ date: '2026-10-26' }), ['2026-10-26']);

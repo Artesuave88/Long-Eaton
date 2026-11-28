@@ -72,6 +72,11 @@ try {
   for (const plan of outdoorGuide.visitPlans) {
     assert.ok(outdoorGuide.sources.some((source) => source.href === plan.href), 'Every outing links to a checked source in its guide');
   }
+  const breakfasts = events.filter((event) => event.slug.startsWith('harrington-arms-breakfast-with-santa-'));
+  assert.equal(breakfasts.length, 1, 'The Santa breakfasts share one listing');
+  assert.deepEqual(breakfasts[0].dates, ['2026-12-13', '2026-12-19', '2026-12-20', '2026-12-24']);
+  assert.equal(isUpcomingEvent(breakfasts[0], at('2026-12-21T12:00:00Z')), true, 'The listing remains available for its final session');
+  assert.equal(isUpcomingEvent(breakfasts[0], at('2026-12-25T00:00:00Z')), false, 'The listing expires after the final session');
   const cleanupDate = at('2026-11-28T00:00:00Z');
   assert.ok(events.every((event) => !event.date && !event.endDate || isUpcomingEvent(event, cleanupDate)), 'Expired dated events have been deleted from source data');
   assert.ok(events.every((event) => !event.dateLabel?.includes('October 2026')), 'The expired October TBC listing has been deleted');
