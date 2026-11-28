@@ -68,7 +68,9 @@ export function getEventSortValue(
   today = new Date(),
 ) {
   if (event.dates?.length) {
-    const next = [...event.dates].sort().find((date) => !hasDeadlinePassed(date, today, event.endTime));
+    const next = [...event.dates]
+      .sort()
+      .find((date) => !hasDeadlinePassed(date, today, event.endTime));
     return next ? new Date(next).getTime() : UNKNOWN_DATE_SORT_VALUE;
   }
 
@@ -83,7 +85,9 @@ export function getEventSortValue(
   }
 
   if (event.ongoing) {
-    const comparisonDate = new Date(`${getLondonCalendarDate(today)}T12:00:00Z`);
+    const comparisonDate = new Date(
+      `${getLondonCalendarDate(today)}T12:00:00Z`,
+    );
     return comparisonDate.getTime();
   }
 
@@ -118,9 +122,59 @@ function getCategoryFacets(category: string) {
     .filter(Boolean);
 }
 
+// Compare calendar dates in London, including every performance and weekly session.
+export function eventMatchesDateRange(
+  event: EventItem,
+  from = "",
+  to = "",
+  now = new Date(),
+) {
+  if (!from && !to) return true;
+  if (event.isTbc) return false;
+  const valid = (value: string) =>
+    !value ||
+    (/^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      !Number.isNaN(Date.parse(value)) &&
+      new Date(value).toISOString().slice(0, 10) === value);
+  if (!valid(from) || !valid(to)) return false;
+  const start = [from || getLondonCalendarDate(now), getLondonCalendarDate(now)]
+    .sort()
+    .at(-1)!;
+  const finish = to || "9999-12-31";
+  if (start > finish) return false;
+  if (event.dates?.length)
+    return event.dates.some((date) => date >= start && date <= finish);
+  if (event.recurrence === "weekly") {
+    const days = getRecurringDays(event);
+    if (!days.length) return false;
+    const first = event.date && event.date > start ? event.date : start;
+    const last =
+      event.endDate && event.endDate < finish ? event.endDate : finish;
+    const firstDate = new Date(`${first}T12:00:00Z`);
+    return days.some((day) => {
+      const candidate = new Date(firstDate);
+      candidate.setUTCDate(
+        candidate.getUTCDate() +
+          ((DAY_INDEX[day] - candidate.getUTCDay() + 7) % 7),
+      );
+      return candidate.toISOString().slice(0, 10) <= last;
+    });
+  }
+  // A monthly or undated activity needs confirmed dates before matching a date filter.
+  if (event.recurrence || !event.date) return false;
+  return event.date <= finish && (event.endDate || event.date) >= start;
+}
+
 export function filterEvents(
   events: EventItem[],
-  filters: { query?: string; category?: string } = {},
+  filters: {
+    query?: string;
+    category?: string;
+    from?: string;
+    to?: string;
+    cost?: string;
+    family?: boolean;
+  } = {},
 ) {
   const { query = "", category = ALL_CATEGORIES } = filters;
 
@@ -133,23 +187,52 @@ export function filterEvents(
       category === ALL_CATEGORIES ||
       getCategoryFacets(event.category).includes(category);
 
-    return matchesQuery && matchesCategory;
+    const price = `${event.price ?? ""} ${event.priceSummary ?? ""}`.trim();
+    const isFree = /^(?:free\b|£0(?:\.00)?(?:\s|$|[—–-]))/i.test(price);
+    const isPaid =
+      !isFree && /£\s*([1-9]|0\.[0-9]*[1-9])|\bpaid\b/i.test(price);
+    const matchesCost =
+      !filters.cost ||
+      filters.cost === "all" ||
+      (filters.cost === "free" && isFree) ||
+      (filters.cost === "paid" && isPaid);
+    const audience = `${event.audience ?? ""} ${(event.tags ?? []).join(" ")} ${event.category} ${event.title}`;
+    const family =
+      !/adults? only|18\+|16\+/i.test(audience) &&
+      /family|families|children|kids|all ages|junior/i.test(audience);
+    return (
+      matchesQuery &&
+      matchesCategory &&
+      matchesCost &&
+      (!filters.family || family) &&
+      eventMatchesDateRange(event, filters.from, filters.to)
+    );
   });
 }
 
 export function isUpcomingEvent(
   event: Pick<
     EventItem,
-    "date" | "dates" | "endDate" | "endTime" | "recurrence" | "dayOfWeek" | "daysOfWeek" | "ongoing"
+    | "date"
+    | "dates"
+    | "endDate"
+    | "endTime"
+    | "recurrence"
+    | "dayOfWeek"
+    | "daysOfWeek"
+    | "ongoing"
   >,
   today = new Date(),
 ) {
   if (event.dates?.length) {
-    return event.dates.some((date) => !hasDeadlinePassed(date, today, event.endTime));
+    return event.dates.some(
+      (date) => !hasDeadlinePassed(date, today, event.endTime),
+    );
   }
 
   // A recurrence does not make a finite holiday club permanent.
-  if (event.endDate && hasDeadlinePassed(event.endDate, today, event.endTime)) return false;
+  if (event.endDate && hasDeadlinePassed(event.endDate, today, event.endTime))
+    return false;
 
   if (event.ongoing || getNextRecurringDate(event, today)) {
     return true;
@@ -168,7 +251,10 @@ export function getUpcomingEvents(events: EventItem[], today = new Date()) {
 
 export function isRepeatedEventText(text: string | undefined, title: string) {
   const normalise = (value: string) =>
-    value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    value
+      .toLocaleLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
 
   return Boolean(text && normalise(text) === normalise(title));
 }
@@ -210,7 +296,9 @@ export function getEventsForTopics(events: EventItem[], topics: string[]) {
       event.category,
       event.excerpt,
       ...(event.tags ?? []),
-    ].join(" ").toLocaleLowerCase();
+    ]
+      .join(" ")
+      .toLocaleLowerCase();
 
     return normalisedTopics.some((topic) => searchable.includes(topic));
   });
@@ -219,11 +307,15 @@ export function getEventsForTopics(events: EventItem[], topics: string[]) {
 export function isRegularEvent(
   event: Pick<EventItem, "recurrence" | "ongoing" | "dayOfWeek" | "daysOfWeek">,
 ) {
-  return Boolean(event.ongoing || getRecurringDays(event).length || event.recurrence);
+  return Boolean(
+    event.ongoing || getRecurringDays(event).length || event.recurrence,
+  );
 }
 
 export function getRegularEvents(events: EventItem[], today = new Date()) {
-  return getUpcomingEvents(events, today).filter((event) => isRegularEvent(event));
+  return getUpcomingEvents(events, today).filter((event) =>
+    isRegularEvent(event),
+  );
 }
 
 export function getEventHref(event: EventItem) {

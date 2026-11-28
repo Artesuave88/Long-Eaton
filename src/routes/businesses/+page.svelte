@@ -51,6 +51,8 @@
 			headingLevel="h1"
 		/>
 		<nav class="mb-8 flex flex-wrap gap-3" aria-label="Long Eaton shopping and food guides">
+			<a href="/map?type=business" class="button-primary">View on map</a>
+			<a href="/add-business" class="button-secondary">Add your business</a>
 			<a href="/guides/best-cafes-in-long-eaton" class="button-secondary">Cafés in Long Eaton</a>
 			<a href="/guides/restaurants-in-long-eaton" class="button-secondary">Restaurants in Long Eaton</a>
 			<a href="/guides/independent-shops-in-long-eaton" class="button-secondary">Independent shops</a>

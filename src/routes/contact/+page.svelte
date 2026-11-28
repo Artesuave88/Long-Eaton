@@ -5,8 +5,6 @@
 	export let form: ActionData;
 
 	const enquiryTypes = [
-		'Add my business',
-		'Submit an event',
 		'Partnership enquiry',
 		'General message'
 	];
@@ -30,6 +28,10 @@
 					Use this page to send in a business, share an event or ask a general question about the site.
 				</p>
 
+                <div class="mt-7 flex flex-wrap gap-3">
+                  <a href="/submit-event" class="button-primary">Submit an event</a>
+                  <a href="/add-business" class="button-secondary">Add your business</a>
+                </div>
 				<div class="mt-8 space-y-5">
 					<div class="surface-card p-6">
 						<p class="eyebrow">Fastest route</p>

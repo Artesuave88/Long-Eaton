@@ -79,3 +79,38 @@ In the Thursday weekend email, Long Eaton parkrun and junior parkrun are fallbac
 listings: include them only when no other eligible weekend events are available.
 Run `pnpm test:newsletter` to check calendar selection, branding, timezone gates,
 authorization and duplicate handling without sending real emails.
+
+## Event filters, submissions and map
+
+The events page accepts shareable `q`, `category`, `view`, `from`, `to`, `cost`
+and `family` query parameters. Date ranges include multi-day events, explicit
+performance dates and weekly sessions within their start/end dates. Monthly
+activities without confirmed occurrence dates do not match date filters. Unknown
+prices and audiences remain visible without their corresponding filters; add
+clear price and audience details when reviewing new listings.
+
+`/submit-event` and `/add-business` send structured submissions to the existing
+site inbox through Resend, using `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`.
+A photo is optional (JPG, PNG or WebP, maximum 3 MB) and requires a credit.
+Nothing is published automatically. Review each submission, check its source,
+and update the existing content data files and local images as appropriate.
+Contact details are for follow-up; they are not automatically public listing data.
+
+The `/map` page uses Leaflet with OpenStreetMap tiles and attribution. Explicit
+landmark locations and their OSM object links live in `src/lib/data/map.ts`.
+Other pins use approximate postcode areas in
+`src/lib/data/imported/map-postcodes.json`. These are representative areas derived
+from public OSM address objects, not verified entrances. Several listings share
+a pin; listings without reliable coordinates stay in the list without a pin.
+Do not copy a similarly named venue's coordinates without checking its address.
+
+To refresh postcode areas, download public OSM XML area extracts and run
+`python3 scripts/import-map-locations.py /path/to/extract.osm [...]` from the
+repository root. The importer matches postcode data locally; it does not send
+listing data to a geocoding service. Review the generated coordinates before use
+and preserve OpenStreetMap attribution. New postcodes without a matching public
+address need a reviewed location before a pin is added.
+
+Run `pnpm test:features` for filter edge cases, map coverage and submission
+validation, photo handling and email payloads with mocked delivery. Tests do not
+send enquiries. The normal `pnpm test` includes these checks.

@@ -14,19 +14,22 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "seo:validate": "node scripts/validate-seo.mjs",
     "test:content": "node scripts/test-content.mjs",
-    "test": "pnpm check && pnpm test:content && pnpm test:newsletter && pnpm build && pnpm seo:validate",
+    "test": "pnpm check && pnpm test:content && pnpm test:features && pnpm test:newsletter && pnpm build && pnpm seo:validate",
     "import:duchess-theatre": "node --experimental-strip-types scripts/import-duchess-theatre.ts",
-    "test:newsletter": "node scripts/test-newsletter.mjs"
+    "test:newsletter": "node scripts/test-newsletter.mjs",
+    "test:features": "node scripts/test-features.mjs"
   },
   "dependencies": {
     "@sveltejs/kit": "^2.17.0",
     "@vercel/analytics": "^2.0.1",
+    "leaflet": "^1.9.4",
     "stripe": "^22.3.2"
   },
   "devDependencies": {
     "@sveltejs/adapter-vercel": "^5.6.1",
     "@sveltejs/vite-plugin-svelte": "^5.0.0",
     "@tailwindcss/forms": "^0.5.9",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^22.10.2",
     "autoprefixer": "^10.4.20",
     "cheerio": "^1.1.2",

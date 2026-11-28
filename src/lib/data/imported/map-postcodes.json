@@ -1,0 +1,58 @@
+{
+  "source": "https://www.openstreetmap.org/copyright",
+  "precision": "Approximate postcode area derived from public OpenStreetMap addresses",
+  "postcodes": {
+    "NG10 1AU": {
+      "lat": 52.884311,
+      "lng": -1.277588
+    },
+    "NG10 1EF": {
+      "lat": 52.895878,
+      "lng": -1.268334
+    },
+    "NG10 1HH": {
+      "lat": 52.898113,
+      "lng": -1.270353
+    },
+    "NG10 1JL": {
+      "lat": 52.897801,
+      "lng": -1.27117
+    },
+    "NG10 1JQ": {
+      "lat": 52.899022,
+      "lng": -1.271635
+    },
+    "NG10 1LJ": {
+      "lat": 52.89946,
+      "lng": -1.270584
+    },
+    "NG10 1LU": {
+      "lat": 52.899798,
+      "lng": -1.272742
+    },
+    "NG10 3RJ": {
+      "lat": 52.892853,
+      "lng": -1.293648
+    },
+    "NG10 4ER": {
+      "lat": 52.901797,
+      "lng": -1.283837
+    },
+    "NG10 4FG": {
+      "lat": 52.902893,
+      "lng": -1.285471
+    },
+    "NG10 4LA": {
+      "lat": 52.900532,
+      "lng": -1.276952
+    },
+    "NG10 4LD": {
+      "lat": 52.8999,
+      "lng": -1.277233
+    },
+    "NG10 4NN": {
+      "lat": 52.903519,
+      "lng": -1.282672
+    }
+  }
+}

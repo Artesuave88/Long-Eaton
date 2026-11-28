@@ -21,6 +21,9 @@ const fixed = [
   "/editorial-policy",
   "/privacy",
   "/contact",
+  "/map",
+  "/submit-event",
+  "/add-business",
   "/donate",
 ];
 const escapeXml = (value: string) =>

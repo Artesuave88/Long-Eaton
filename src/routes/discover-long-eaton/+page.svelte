@@ -23,6 +23,7 @@
 		<div class="max-w-3xl">
 			<p class="eyebrow">Discover Long Eaton</p>
 			<h1 class="mt-3 text-brand-text">Simple local places to enjoy more of Long Eaton</h1>
+			<a href="/map?type=place" class="button-primary mt-6">Explore places on a map</a>
 		
 
 		</div>

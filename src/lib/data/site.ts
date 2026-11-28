@@ -19,6 +19,9 @@ const links = [
   { href: "/about", label: "About" },
 	{ href: "/editorial-policy", label: "Editorial policy" },
 	{ href: "/privacy", label: "Privacy" },
+  { href: "/map", label: "Map" },
+  { href: "/submit-event", label: "Submit an event" },
+  { href: "/add-business", label: "Add your business" },
   { href: "/contact", label: "Contact" },
 ];
 
