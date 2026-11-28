@@ -4,6 +4,7 @@ import duchessTheatreEvents from "$data/imported/duchess-theatre-events.json";
 import { localAutumnEvents } from "$data/local-events-autumn-2026";
 import { festiveEvents } from "$data/local-events-festive-2026";
 import { novemberEvents } from "$data/local-events-november-2026";
+import { decemberEvents } from "$data/local-events-december-2026";
 import {
   sortEvents,
 } from "$data/listings";
@@ -329,6 +330,6 @@ const baseEvents: EventItem[] = [
   },
 ];
 
-export const events: EventItem[] = [...baseEvents, ...localAutumnEvents, ...novemberEvents, ...festiveEvents, ...optionalImportedEvents];
+export const events: EventItem[] = [...baseEvents, ...localAutumnEvents, ...novemberEvents, ...decemberEvents, ...festiveEvents, ...optionalImportedEvents];
 
 export const sortedEvents = sortEvents(events);
