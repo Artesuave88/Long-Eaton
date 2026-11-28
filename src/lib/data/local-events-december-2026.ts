@@ -1,6 +1,7 @@
 import type { EventItem } from "$types/content";
 
-// Reviewed against official booking pages and artwork on 28 November 2026.
+// Reviewed on 28 November 2026. Secondary listings and promotional images
+// are attributed explicitly; unknown times and admission details are omitted.
 export const decemberEvents: EventItem[] = [
   {
     "id": "event-cleaver-christmas-wreath-making-2-3-december-2026",
@@ -116,5 +117,241 @@ export const decemberEvents: EventItem[] = [
     "imageLabel": "Breakfast with Santa at Cleaver",
     "imageStyle": "bg-brand-section",
     "featured": false
+  },
+  {
+    "id": "event-skafusion-bell-inn-sawley-4-december-2026",
+    "slug": "skafusion-bell-inn-sawley-4-december-2026",
+    "title": "SkaFusion at The Bell Inn, Sawley",
+    "date": "2026-12-04",
+    "category": "Live Music",
+    "location": "The Bell Inn, 519 Tamworth Road, Sawley, Long Eaton, NG10 3GR",
+    "organiser": "SkaFusion",
+    "excerpt": "An evening of ska, reggae, Two Tone favourites and dance classics.",
+    "description": [
+      "The listing attributed to SkaFusion advertises a 9pm start on Friday 4 December. Admission charges, booking arrangements and the finish time are not supplied; check with The Bell Inn before travelling."
+    ],
+    "sourceUrl": "https://stayhappening.com/e/skafusion-at-the-bell-inn-sawley-E2IT031L31T",
+    "checkedOn": "2026-11-28",
+    "sources": [
+      {
+        "label": "StayHappening — listing attributed to SkaFusion",
+        "href": "https://stayhappening.com/e/skafusion-at-the-bell-inn-sawley-E2IT031L31T"
+      },
+      {
+        "label": "Source event image",
+        "href": "https://cdn.stayhappening.com/events3/banners/9406c99cb4e9cfcdfbc7adc62e9df4324f336922539c9f392521e501f4262c0e-rimg-w1200-h464-dc281818-gmir?v=1794510639"
+      }
+    ],
+    "imageSrc": "/editorial/skafusion-bell-inn-december-2026.jpg",
+    "imageAlt": "SkaFusion band logo on the artwork used for the Bell Inn event listing",
+    "imageCredit": "SkaFusion — event listing artwork via StayHappening",
+    "imageLabel": "SkaFusion at The Bell Inn, Sawley",
+    "imageFit": "contain",
+    "imageStyle": "bg-brand-section",
+    "featured": false,
+    "time": "9pm · finish time not advertised",
+    "startTime": "21:00",
+    "performer": "SkaFusion"
+  },
+  {
+    "id": "event-harrington-arms-breakfast-with-santa-13-december-2026",
+    "slug": "harrington-arms-breakfast-with-santa-13-december-2026",
+    "title": "Breakfast with Santa at The Harrington Arms",
+    "date": "2026-12-13",
+    "category": "Family / Christmas",
+    "location": "The Harrington Arms, 392 Tamworth Road, Long Eaton, NG10 3AU",
+    "organiser": "The Harrington Arms / Greene King",
+    "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
+    "description": [
+      "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
+      "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
+    ],
+    "sourceUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "checkedOn": "2026-11-28",
+    "sources": [
+      {
+        "label": "The Harrington Arms — official 2026 Breakfast with Santa page",
+        "href": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa"
+      },
+      {
+        "label": "Source event image",
+        "href": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c3f69cc05fe84ad89c63ebc7e6557f55?v=d187d77b&t=heroDesktop"
+      }
+    ],
+    "imageSrc": "/editorial/harrington-arms-breakfast-with-santa-2026.webp",
+    "imageAlt": "Family wearing festive elf hats in Greene King’s promotional Breakfast with Santa photograph",
+    "imageCredit": "Greene King — official Breakfast with Santa promotional photograph",
+    "imageLabel": "Breakfast with Santa at The Harrington Arms",
+    "imageFit": "cover",
+    "imageStyle": "bg-brand-section",
+    "featured": false,
+    "time": "Breakfast sittings — confirm time when booking",
+    "price": "£10.99 per child · £5 deposit per person",
+    "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "seoTitle": "Breakfast with Santa at Harrington Arms | 13 December 2026",
+    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 13 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
+  },
+  {
+    "id": "event-harrington-arms-breakfast-with-santa-19-december-2026",
+    "slug": "harrington-arms-breakfast-with-santa-19-december-2026",
+    "title": "Breakfast with Santa at The Harrington Arms",
+    "date": "2026-12-19",
+    "category": "Family / Christmas",
+    "location": "The Harrington Arms, 392 Tamworth Road, Long Eaton, NG10 3AU",
+    "organiser": "The Harrington Arms / Greene King",
+    "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
+    "description": [
+      "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
+      "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
+    ],
+    "sourceUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "checkedOn": "2026-11-28",
+    "sources": [
+      {
+        "label": "The Harrington Arms — official 2026 Breakfast with Santa page",
+        "href": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa"
+      },
+      {
+        "label": "Source event image",
+        "href": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c3f69cc05fe84ad89c63ebc7e6557f55?v=d187d77b&t=heroDesktop"
+      }
+    ],
+    "imageSrc": "/editorial/harrington-arms-breakfast-with-santa-2026.webp",
+    "imageAlt": "Family wearing festive elf hats in Greene King’s promotional Breakfast with Santa photograph",
+    "imageCredit": "Greene King — official Breakfast with Santa promotional photograph",
+    "imageLabel": "Breakfast with Santa at The Harrington Arms",
+    "imageFit": "cover",
+    "imageStyle": "bg-brand-section",
+    "featured": false,
+    "time": "Breakfast sittings — confirm time when booking",
+    "price": "£10.99 per child · £5 deposit per person",
+    "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "seoTitle": "Breakfast with Santa at Harrington Arms | 19 December 2026",
+    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 19 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
+  },
+  {
+    "id": "event-harrington-arms-breakfast-with-santa-20-december-2026",
+    "slug": "harrington-arms-breakfast-with-santa-20-december-2026",
+    "title": "Breakfast with Santa at The Harrington Arms",
+    "date": "2026-12-20",
+    "category": "Family / Christmas",
+    "location": "The Harrington Arms, 392 Tamworth Road, Long Eaton, NG10 3AU",
+    "organiser": "The Harrington Arms / Greene King",
+    "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
+    "description": [
+      "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
+      "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
+    ],
+    "sourceUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "checkedOn": "2026-11-28",
+    "sources": [
+      {
+        "label": "The Harrington Arms — official 2026 Breakfast with Santa page",
+        "href": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa"
+      },
+      {
+        "label": "Source event image",
+        "href": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c3f69cc05fe84ad89c63ebc7e6557f55?v=d187d77b&t=heroDesktop"
+      }
+    ],
+    "imageSrc": "/editorial/harrington-arms-breakfast-with-santa-2026.webp",
+    "imageAlt": "Family wearing festive elf hats in Greene King’s promotional Breakfast with Santa photograph",
+    "imageCredit": "Greene King — official Breakfast with Santa promotional photograph",
+    "imageLabel": "Breakfast with Santa at The Harrington Arms",
+    "imageFit": "cover",
+    "imageStyle": "bg-brand-section",
+    "featured": false,
+    "time": "Breakfast sittings — confirm time when booking",
+    "price": "£10.99 per child · £5 deposit per person",
+    "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "seoTitle": "Breakfast with Santa at Harrington Arms | 20 December 2026",
+    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 20 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
+  },
+  {
+    "id": "event-harrington-arms-breakfast-with-santa-24-december-2026",
+    "slug": "harrington-arms-breakfast-with-santa-24-december-2026",
+    "title": "Breakfast with Santa at The Harrington Arms",
+    "date": "2026-12-24",
+    "category": "Family / Christmas",
+    "location": "The Harrington Arms, 392 Tamworth Road, Long Eaton, NG10 3AU",
+    "organiser": "The Harrington Arms / Greene King",
+    "excerpt": "A children’s breakfast with a drink, a gift and a visit from Santa.",
+    "description": [
+      "Choose a breakfast from the children’s menu and meet Santa. Adult breakfast options are available separately. Book with the pub to confirm your sitting time, availability and any dietary requirements.",
+      "The venue advertises £10.99 per child and a £5 deposit per person to secure a booking. The image is Greene King’s promotional breakfast photograph, rather than a photograph of this local session."
+    ],
+    "sourceUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "checkedOn": "2026-11-28",
+    "sources": [
+      {
+        "label": "The Harrington Arms — official 2026 Breakfast with Santa page",
+        "href": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa"
+      },
+      {
+        "label": "Source event image",
+        "href": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c3f69cc05fe84ad89c63ebc7e6557f55?v=d187d77b&t=heroDesktop"
+      }
+    ],
+    "imageSrc": "/editorial/harrington-arms-breakfast-with-santa-2026.webp",
+    "imageAlt": "Family wearing festive elf hats in Greene King’s promotional Breakfast with Santa photograph",
+    "imageCredit": "Greene King — official Breakfast with Santa promotional photograph",
+    "imageLabel": "Breakfast with Santa at The Harrington Arms",
+    "imageFit": "cover",
+    "imageStyle": "bg-brand-section",
+    "featured": false,
+    "time": "Breakfast sittings — confirm time when booking",
+    "price": "£10.99 per child · £5 deposit per person",
+    "ticketUrl": "https://www.greeneking.co.uk/pubs/nottinghamshire/harrington-arms/christmas/breakfast-with-santa",
+    "seoTitle": "Breakfast with Santa at Harrington Arms | 24 December 2026",
+    "metaDescription": "Book Breakfast with Santa at The Harrington Arms in Long Eaton on 24 December 2026. Children’s breakfast, drink and gift advertised at £10.99; confirm sitting times."
+  },
+  {
+    "id": "event-soul-council-new-years-eve-duchess-theatre-2026",
+    "slug": "soul-council-new-years-eve-duchess-theatre-2026",
+    "title": "New Year’s Eve Party with The Soul Council",
+    "date": "2026-12-31",
+    "category": "Live Music / New Year",
+    "location": "Duchess Theatre & Chatsworth Arts Centre, West Gate, Long Eaton, NG10 1EF",
+    "organiser": "The Soul Council / Chatsworth Arts Centre",
+    "excerpt": "Welcome 2027 with live music, a DJ, party games, supper and midnight fizz.",
+    "description": [
+      "The List advertises The Soul Council’s New Year’s Eve party at the Duchess Theatre. The production poster gives an 8pm start on 31 December and a 1am finish on 1 January.",
+      "The listing says a light hot supper and a glass of fizz at midnight are included. Request vegetarian, vegan or gluten-free food when booking. The poster advertises £25 for adults and £12.50 for children aged 5–16; confirm current prices and availability with the venue."
+    ],
+    "sourceUrl": "https://list.co.uk/event/new-years-eve-party-2026-690482?venue=Chatsworth%20Centre%20And%20Duchess%20Theatre",
+    "checkedOn": "2026-11-28",
+    "sources": [
+      {
+        "label": "The List / DataThistle — New Year’s Eve event listing",
+        "href": "https://list.co.uk/event/new-years-eve-party-2026-690482?venue=Chatsworth%20Centre%20And%20Duchess%20Theatre"
+      },
+      {
+        "label": "Source event image",
+        "href": "https://s3.eu-west-2.amazonaws.com/data.list.co.uk/ck_files/images/data-feed/38626-17851813833127-m-LST1029084-600x600.png"
+      },
+      {
+        "label": "Enjoy / DataThistle — dated event listing",
+        "href": "https://www.enjoy.ly/uk/activity/13282536/new-year-s-eve-party-2026-chatsworth-centre-and-duchess-theatre-nottingham"
+      }
+    ],
+    "imageSrc": "/editorial/soul-council-new-years-eve-2026.png",
+    "imageAlt": "The Soul Council New Year’s Eve poster for 31 December 2026, 8pm–1am at Duchess Theatre",
+    "imageCredit": "The Soul Council / Chatsworth Arts Centre — event poster via The List",
+    "imageLabel": "New Year’s Eve Party with The Soul Council",
+    "imageFit": "contain",
+    "imageStyle": "bg-brand-section",
+    "featured": false,
+    "time": "8pm–1am · finishes 1 January",
+    "startTime": "20:00",
+    "endTime": "01:00",
+    "endDate": "2027-01-01",
+    "price": "Poster: adults £25 · children aged 5–16 £12.50",
+    "performer": "The Soul Council",
+    "relatedLinks": [
+      {
+        "href": "/businesses/duchess-theatre-chatsworth-arts-centre",
+        "label": "About Duchess Theatre"
+      }
+    ]
   }
 ];
